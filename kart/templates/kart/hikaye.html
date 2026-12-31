@@ -1,0 +1,15 @@
+{% extends 'kart/taban.html' %}
+
+{% block baslik %}{{ hikaye.baslik }} | Semptoo{% endblock %}
+{% block ust_sag %}<a class="ust-baglanti" href="{% url 'kart:hikayeler' %}">Tüm hikâyeler</a>{% endblock %}
+
+{% block icerik %}
+<main class="sade">
+  <h1>{{ hikaye.baslik }}</h1>
+  <section class="anlatim" aria-labelledby="anlatim-baslik">
+    <h2 id="anlatim-baslik">Hastanın kendi cümleleriyle</h2>
+    <p>{{ hikaye.metin }}</p>
+  </section>
+  <a class="dugme" href="{% url 'kart:kart' hikaye.slug %}">Özet kartı hazırla</a>
+</main>
+{% endblock %}

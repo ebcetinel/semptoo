@@ -1,4 +1,14 @@
+from django.http import Http404
 from django.shortcuts import render
+
+from .hikayeler import HIKAYE_BY_SLUG, HIKAYELER
+
+
+def _hikaye_bul(slug):
+    try:
+        return HIKAYE_BY_SLUG[slug]
+    except KeyError:
+        raise Http404('Hikâye bulunamadı.') from None
 
 
 def ana_sayfa(request):
@@ -6,4 +16,12 @@ def ana_sayfa(request):
 
 
 def hikayeler(request):
-    return render(request, 'kart/hikayeler.html')
+    return render(request, 'kart/hikayeler.html', {'hikayeler': HIKAYELER})
+
+
+def hikaye(request, slug):
+    return render(request, 'kart/hikaye.html', {'hikaye': _hikaye_bul(slug)})
+
+
+def kart(request, slug):
+    return render(request, 'kart/kart.html', {'hikaye': _hikaye_bul(slug)})

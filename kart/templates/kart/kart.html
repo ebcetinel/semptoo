@@ -1,0 +1,11 @@
+{% extends 'kart/taban.html' %}
+
+{% block baslik %}Özet kart | Semptoo{% endblock %}
+
+{% block icerik %}
+<main class="sade">
+  <h1>Kart ekranı hazırlanıyor.</h1>
+  <p>“{{ hikaye.baslik }}” hikâyesinin özet kartı çok yakında burada olacak.</p>
+  <a class="dugme" href="{% url 'kart:hikaye' hikaye.slug %}">Hikâyeye dön</a>
+</main>
+{% endblock %}

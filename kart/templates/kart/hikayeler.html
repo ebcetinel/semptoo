@@ -3,9 +3,13 @@
 {% block baslik %}Örnek hikâyeler | Semptoo{% endblock %}
 
 {% block icerik %}
-<main class="sade">
-  <h1>Örnek hikâyeler hazırlanıyor.</h1>
-  <p>Çok yakında burada uydurma bir hikâye seçip özet kartını görebileceksiniz.</p>
-  <a class="dugme" href="{% url 'kart:ana_sayfa' %}">Ana sayfaya dön</a>
+<main class="sade sade-genis">
+  <h1>Hangi hikâyeyle başlayalım?</h1>
+  <p>Birini seçin, hastanın kendi sözlerini okuyun. Sonra Semptoo'nun bunu nasıl bir karta dönüştürdüğünü görün.</p>
+  <ul class="hikayeler">
+    {% for hikaye in hikayeler %}
+    <li><a class="hikaye-kutu" href="{% url 'kart:hikaye' hikaye.slug %}"><strong>{{ hikaye.baslik }}</strong><span class="hikaye-alinti">“{{ hikaye.alinti }}”</span></a></li>
+    {% endfor %}
+  </ul>
 </main>
 {% endblock %}
