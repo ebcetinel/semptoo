@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 
 from django.core.exceptions import ImproperlyConfigured
+from django.utils.csp import CSP
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -30,6 +31,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'django.middleware.csp.ContentSecurityPolicyMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
@@ -64,3 +66,16 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 # Canlıda her şey HTTPS üzerinden. Vercel HTTP isteklerini kendisi yönlendirir.
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 CSRF_COOKIE_SECURE = not DEBUG
+
+# Tarayıcı yalnızca sitenin kendi dosyalarını yükler. Satır içi betik ve stil çalışmaz,
+# sayfadan hiçbir yere istek ya da form gönderilemez.
+SECURE_CSP = {
+    'default-src': [CSP.NONE],
+    'script-src': [CSP.SELF],
+    'style-src': [CSP.SELF],
+    'img-src': [CSP.SELF],
+    'font-src': [CSP.SELF],
+    'base-uri': [CSP.NONE],
+    'form-action': [CSP.NONE],
+    'frame-ancestors': [CSP.NONE],
+}

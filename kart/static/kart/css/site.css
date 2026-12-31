@@ -265,6 +265,21 @@ button { font: inherit; cursor: pointer; }
   .alt.alt { max-width: none; margin: 2mm 0 0; padding: 0; font-size: 9.5pt; }
 }
 
+/* Giriş animasyonunun gecikme ve başlangıç yerleri. Güvenlik başlığı satır içi stile izin vermediği için burada durur. */
+.g1 { --d: 2.5s; }
+.g2 { --d: 2.65s; }
+.g3 { --d: 2.8s; }
+.g4 { --d: 2.95s; }
+.g5 { --d: 1.7s; }
+.g6 { --x: -46cqw; --y: -60px; --m: -470px; --r: -7deg; }
+.g7 { --d: 3s; }
+.g8 { --x: -12cqw; --y: -120px; --m: -440px; --r: 5deg; --d: .15s; }
+.g9 { --d: 3.15s; }
+.g10 { --x: -47cqw; --y: 60px; --m: -400px; --r: -3deg; --d: .3s; }
+.g11 { --d: 3.3s; }
+.g12 { --x: -16cqw; --y: 0px; --m: -370px; --r: 6deg; --d: .45s; }
+.g13 { --d: 3.45s; }
+
 /* Giriş animasyonu: en geç 4,15 saniyede biter. */
 @media (prefers-reduced-motion: no-preference) {
   .ucan { transform-origin: left; animation: ucan 3.6s cubic-bezier(.6, 0, .2, 1) var(--d, 0s) both; }

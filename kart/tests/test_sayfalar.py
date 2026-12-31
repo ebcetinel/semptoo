@@ -71,5 +71,18 @@ class SayfaTests(SimpleTestCase):
         for hikaye in HIKAYELER:
             self.assertIn(hikaye['alinti'], hikaye['metin'])
 
+    def test_guvenlik_basligi(self):
+        slug = HIKAYELER[0]['slug']
+        for adres in (
+            reverse('kart:ana_sayfa'),
+            reverse('kart:hikayeler'),
+            reverse('kart:hikaye', args=[slug]),
+            reverse('kart:kart', args=[slug]),
+        ):
+            yanit = self.client.get(adres)
+            self.assertIn("default-src 'none'", yanit['Content-Security-Policy'])
+            # Başlık satır içi stili engeller, şablona eklenirse görünüm bozulur.
+            self.assertNotContains(yanit, 'style="')
+
     def test_olmayan_hikaye(self):
         self.assertEqual(self.client.get('/hikayeler/yok/').status_code, 404)
