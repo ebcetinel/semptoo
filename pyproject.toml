@@ -1,0 +1,11 @@
+[project]
+name = "semptoo"
+version = "0.1.0"
+description = "Semptoo turns patients' symptoms, told in their own words, into a clear summary card to show their doctor."
+requires-python = ">=3.15"
+dependencies = [
+    "Django==6.1.4",
+    "asgiref==3.14.0",
+    "sqlparse==0.6.1",
+    "tzdata==2026.6; sys_platform == 'win32'",
+]
