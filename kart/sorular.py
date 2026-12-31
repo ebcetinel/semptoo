@@ -1,4 +1,4 @@
-"""Demodaki ek sorular ve hazır yanıtları. Yapay zekâ üretmez, hepsi elle yazılmıştır.
+"""Demodaki ek sorular ve hazır yanıtları. Sabit metindir, site çalışırken üretilmez.
 
 Ziyaretçi metin yazmaz, hikâyedeki kişi yerine hazır yanıtlardan birini seçer. Yanıtlar
 tarayıcıdan çıkmaz. Sorular hastalık adı söylemez, teşhis ya da tedavi ima etmez.
