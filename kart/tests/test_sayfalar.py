@@ -2,6 +2,7 @@ from django.test import SimpleTestCase
 from django.urls import reverse
 
 from kart.hikayeler import HIKAYELER
+from kart.kartlar import ALANLAR, KARTLAR
 
 
 class SayfaTests(SimpleTestCase):
@@ -21,14 +22,34 @@ class SayfaTests(SimpleTestCase):
             self.assertContains(yanit, hikaye['baslik'])
             self.assertContains(yanit, reverse('kart:hikaye', args=[hikaye['slug']]))
 
-    def test_her_ekran(self):
+    def test_hikaye(self):
         for hikaye in HIKAYELER:
-            for ad in ('hikaye', 'kart'):
-                with self.subTest(ad=ad, slug=hikaye['slug']):
-                    yanit = self.client.get(reverse(f'kart:{ad}', args=[hikaye['slug']]))
-                    self.assertContains(yanit, 'Bu bir demodur')
-                    self.assertNotContains(yanit, '<textarea')
-                    self.assertNotContains(yanit, '<input')
+            yanit = self.client.get(reverse('kart:hikaye', args=[hikaye['slug']]))
+            self.assertContains(yanit, hikaye['metin'])
+            self.assertContains(yanit, 'Bu bir demodur')
+            self.assertNotContains(yanit, '<textarea')
+
+    def test_kart(self):
+        for hikaye in HIKAYELER:
+            with self.subTest(slug=hikaye['slug']):
+                yanit = self.client.get(reverse('kart:kart', args=[hikaye['slug']]))
+                self.assertContains(yanit, KARTLAR[hikaye['slug']]['sikayet'])
+                self.assertContains(yanit, 'Bu bir demodur')
+                # Düzeltmeler gönderilemesin: form yok, alanların adı yok.
+                self.assertNotContains(yanit, '<form')
+                self.assertNotContains(yanit, ' name="alan')
+
+    def test_bos_alan(self):
+        yanit = self.client.get(reverse('kart:kart', args=['diz-agrisi']))
+        self.assertContains(yanit, '<dd data-goster="siklik_sure">Belirtilmedi</dd>', html=True)
+
+    def test_kart_verisi(self):
+        self.assertEqual(set(KARTLAR), {hikaye['slug'] for hikaye in HIKAYELER})
+        beklenen = {alan for alan, _ in ALANLAR} | {'kendi_sozleri'}
+        for hikaye in HIKAYELER:
+            kart = KARTLAR[hikaye['slug']]
+            self.assertEqual(set(kart), beklenen)
+            self.assertIn(kart['kendi_sozleri'], hikaye['metin'])
 
     def test_alinti_metinde_gecer(self):
         for hikaye in HIKAYELER:

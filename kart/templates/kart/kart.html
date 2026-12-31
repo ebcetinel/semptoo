@@ -1,11 +1,52 @@
 {% extends 'kart/taban.html' %}
+{% load static %}
 
-{% block baslik %}Özet kart | Semptoo{% endblock %}
+{% block baslik %}Özet kart: {{ hikaye.baslik }} | Semptoo{% endblock %}
+{# Ertelenmez: ilk çizimden önce hangi ekranın görüneceğini belirler. #}
+{% block betik %}<script src="{% static 'kart/js/kart.js' %}"></script>{% endblock %}
 
 {% block icerik %}
-<main class="sade">
-  <h1>Kart ekranı hazırlanıyor.</h1>
-  <p>“{{ hikaye.baslik }}” hikâyesinin özet kartı çok yakında burada olacak.</p>
-  <a class="dugme" href="{% url 'kart:hikaye' hikaye.slug %}">Hikâyeye dön</a>
+<main class="ekran ekran-bekle bekle">
+  <div class="bekle-kart" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <h1 role="status">Anlatılanlar toparlanıyor</h1>
+</main>
+
+<main class="ekran ekran-kart sade sade-genis">
+  <h1 tabindex="-1">Kart hazır.</h1>
+  <p class="yazdirma">Doktora göstermeden önce bir göz atın. Her satırı düzeltebilirsiniz.</p>
+  <div class="dugmeler yazdirma" hidden data-dugmeler>
+    <button class="dugme" type="button" data-doktor>Doktora göster</button>
+    <button class="dugme dugme-cizgili" type="button" data-duzenle aria-pressed="false">Düzenle</button>
+    <button class="dugme dugme-cizgili" type="button" data-pdf>PDF olarak kaydet</button>
+  </div>
+  <p class="yazdirma duzen-notu" role="status" data-not></p>
+
+  <article class="kart">
+    <div class="kart-ust"><h2 data-goster="sikayet">{{ kart.sikayet }}</h2><span class="etiket">Örnek veri</span></div>
+    <div class="kart-izgara">
+      {% for satir in satirlar %}
+      <div class="kart-satir{% if satir.alan == 'sikayet' %} yalniz-duzende{% endif %}">
+        <label class="etiket" for="alan-{{ satir.alan }}">{{ satir.etiket }}</label>
+        <div class="kart-deger" data-goster="{{ satir.alan }}">{{ satir.deger|default:'Belirtilmedi' }}</div>
+        <textarea id="alan-{{ satir.alan }}" rows="2" maxlength="160" autocomplete="off" data-alan="{{ satir.alan }}">{{ satir.deger }}</textarea>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="kart-soz"><h3 class="etiket">Hastanın kendi sözleriyle</h3><p>“{{ kart.kendi_sozleri }}”</p></div>
+  </article>
+
+  <div class="kart-alt"><span>Bu kart teşhis değildir, yalnızca anlatılanların özetidir.</span><a class="ust-baglanti yazdirma" href="{% url 'kart:hikaye' hikaye.slug %}">Hikâyeye dön</a></div>
+</main>
+
+<main class="ekran ekran-doktor doktor">
+  <div class="doktor-ic">
+    <div class="doktor-ust"><h1 tabindex="-1" data-goster="sikayet">{{ kart.sikayet }}</h1><button class="dugme dugme-cizgili dugme-kucuk" type="button" data-kapat>Kapat</button></div>
+    <dl>
+      {% for satir in satirlar %}{% if satir.alan != 'sikayet' %}
+      <div><dt>{{ satir.etiket }}</dt><dd data-goster="{{ satir.alan }}">{{ satir.deger|default:'Belirtilmedi' }}</dd></div>
+      {% endif %}{% endfor %}
+    </dl>
+    <p>Hastanın kendi anlatımından özetlenmiştir. Örnek veri.</p>
+  </div>
 </main>
 {% endblock %}

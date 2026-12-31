@@ -162,11 +162,82 @@ button { font: inherit; cursor: pointer; }
 .anlatim h2 { color: var(--ikincil); font-size: 15px; font-weight: 600; }
 .anlatim p { font-size: 19px; line-height: 1.65; }
 
+/* Kart ekranları. data-ekran yoksa (JavaScript kapalı) yalnızca kart görünür. */
+.ekran-bekle, .ekran-doktor, [data-ekran=bekle] .ekran-kart, [data-ekran=doktor] .ekran-kart { display: none; }
+[data-ekran=bekle] .ekran-bekle { display: flex; }
+[data-ekran=doktor] .ekran-doktor { display: block; }
+[data-ekran=doktor] .alt { width: 100%; max-width: none; margin: 0; background: #fff; }
+.ekran h1:focus { outline: none; }
+
+.bekle { flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 40px 20px; }
+.bekle h1 { font-size: clamp(24px, 3cqw, 32px); letter-spacing: -.02em; text-align: center; }
+.bekle-kart { display: flex; flex-direction: column; gap: 16px; width: min(320px, 100%); padding: 30px; border-radius: 20px; background: #fff; transform: rotate(-1.5deg); }
+.bekle-kart i { height: 10px; border-radius: 5px; background: var(--seftali); transform-origin: left; }
+.bekle-kart i:nth-child(1) { width: 60%; height: 14px; border-radius: 7px; background: var(--murdum); }
+.bekle-kart i:nth-child(2) { background: var(--mavi); --d: .25s; }
+.bekle-kart i:nth-child(3) { width: 84%; --d: .5s; }
+.bekle-kart i:nth-child(4) { width: 92%; --d: .75s; }
+.bekle-kart i:nth-child(5) { width: 48%; --d: 1s; }
+
+.dugmeler { display: flex; flex-wrap: wrap; gap: 12px; }
+.dugmeler[hidden], .duzen-notu:empty { display: none; }
+.dugmeler .dugme { min-height: 52px; padding: 0 26px; font-size: 17px; }
+.dugme { border: 0; }
+.dugme-cizgili { border: 2px solid var(--murdum); background: none; color: var(--murdum); }
+.dugme-cizgili:hover { color: var(--murdum); }
+.dugme-kucuk { flex: none; min-height: 44px; padding: 0 18px; border-radius: 22px; font-size: 17px; }
+.duzen-notu { font-size: 15px; }
+
+.kart { display: flex; flex-direction: column; gap: 26px; width: 100%; padding: clamp(24px, 4cqw, 44px); border-radius: 22px; background: #fff; }
+.kart-ust { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; padding-bottom: 16px; border-bottom: 2px solid var(--murdum); }
+.kart-ust h2 { min-width: 0; font-size: clamp(23px, 3cqw, 30px); line-height: 1.2; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.kart-izgara { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px 48px; }
+.kart-satir { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.kart-deger { font-size: 18px; font-weight: 500; overflow-wrap: anywhere; }
+.kart-satir textarea { display: none; width: 100%; padding: 10px 12px; border: 2px solid #B9909C; border-radius: 12px; background: #fff; color: var(--murdum); font: inherit; line-height: 1.4; resize: vertical; }
+.yalniz-duzende { display: none; }
+.duzende .kart-satir textarea { display: block; }
+.duzende .kart-deger { display: none; }
+.duzende .yalniz-duzende { display: flex; }
+.kart-soz { display: flex; flex-direction: column; gap: 6px; padding-top: 22px; border-top: 1px solid #E8D5D0; }
+.kart-soz h3 { font-weight: 400; }
+.kart-soz p { color: var(--mavi); font: 600 25px/1.25 Caveat, cursive; }
+.kart-alt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; width: 100%; font-size: 15px; }
+
+.doktor { flex: 1; padding: clamp(24px, 4cqw, 48px) var(--kenar) 32px; background: #fff; }
+.doktor-ic { display: flex; flex-direction: column; gap: 26px; max-width: 1000px; margin: 0 auto; }
+.doktor-ust { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.doktor h1 { min-width: 0; font-size: clamp(30px, 5cqw, 52px); line-height: 1.06; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.doktor dl { margin: 0; border-top: 2px solid var(--murdum); }
+.doktor dl div { display: flex; flex-wrap: wrap; gap: 0 24px; padding: 13px 0; border-bottom: 1px solid #E8D5D0; }
+.doktor dt { flex: 0 0 210px; padding-top: 3px; color: var(--ikincil); font-size: 16px; }
+.doktor dd { flex: 1 1 260px; min-width: 0; margin: 0; font-size: clamp(19px, 2.2cqw, 23px); font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.doktor p { color: var(--ikincil); font-size: 15px; }
+
+/* PDF: hangi ekran açık olursa olsun yalnızca kart, tek A4 sayfada. */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #fff; }
+  .sayfa { display: block; min-height: 0; font-size: 11pt; }
+  .ust { padding: 0 0 6mm; }
+  .ust-baglanti, .yazdirma, .ekran-kart > h1, .ekran-bekle.ekran, .ekran-doktor.ekran { display: none !important; }
+  .ekran-kart.ekran-kart.ekran-kart { display: block; max-width: none; padding: 0; }
+  .kart { gap: 6mm; padding: 0; border-radius: 0; }
+  .kart-ust h2 { font-size: 18pt; }
+  .kart-izgara { grid-template-columns: 1fr 1fr; gap: 5mm 10mm; }
+  .kart-izgara .kart-deger { display: block; font-size: 12pt; line-height: 1.4; }
+  .kart-izgara textarea, .kart-izgara .yalniz-duzende { display: none !important; }
+  .kart-soz { padding-top: 5mm; }
+  .kart-alt { margin-top: 6mm; font-size: 9.5pt; }
+  .alt.alt { max-width: none; margin: 2mm 0 0; padding: 0; font-size: 9.5pt; }
+}
+
 /* Giriş animasyonu: en geç 4,15 saniyede biter. */
 @media (prefers-reduced-motion: no-preference) {
   .ucan { transform-origin: left; animation: ucan 3.6s cubic-bezier(.6, 0, .2, 1) var(--d, 0s) both; }
   .belir { animation: belir .7s cubic-bezier(.2, .7, .2, 1) var(--d, 0s) backwards; }
   .kagit { animation: kagit 1s cubic-bezier(.2, .7, .2, 1) 1.1s backwards; }
+  .bekle-kart i { animation: dolus .6s ease-out var(--d, 0s) backwards; }
   .murekkep { stroke-dasharray: 1; animation: murekkep 2.6s ease-in-out .2s backwards; }
 }
 @container (max-width: 800px) { .ucan { animation-name: ucan-dar; } }
@@ -188,3 +259,4 @@ button { font: inherit; cursor: pointer; }
 @keyframes belir { from { opacity: 0; transform: translateY(22px); } }
 @keyframes kagit { from { opacity: 0; transform: translateY(120px) rotate(5deg); } }
 @keyframes murekkep { from { stroke-dashoffset: 1; } }
+@keyframes dolus { from { transform: scaleX(0); } }

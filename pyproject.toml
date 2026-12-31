@@ -9,3 +9,7 @@ dependencies = [
     "sqlparse==0.6.1",
     "tzdata==2026.6; sys_platform == 'win32'",
 ]
+
+# Yalnızca kartları üretirken gerekir, canlı site kullanmaz.
+[dependency-groups]
+uretim = ["google-genai==3.12.0"]

@@ -2,6 +2,7 @@ from django.http import Http404
 from django.shortcuts import render
 
 from .hikayeler import HIKAYE_BY_SLUG, HIKAYELER
+from .kartlar import ALANLAR, KARTLAR
 
 
 def _hikaye_bul(slug):
@@ -24,4 +25,11 @@ def hikaye(request, slug):
 
 
 def kart(request, slug):
-    return render(request, 'kart/kart.html', {'hikaye': _hikaye_bul(slug)})
+    hikaye = _hikaye_bul(slug)
+    kart = KARTLAR[slug]
+    satirlar = [
+        {'alan': alan, 'etiket': etiket, 'deger': kart[alan]} for alan, etiket in ALANLAR
+    ]
+    return render(
+        request, 'kart/kart.html', {'hikaye': hikaye, 'kart': kart, 'satirlar': satirlar}
+    )

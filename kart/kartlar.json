@@ -1,0 +1,50 @@
+{
+  "bas-agrisi": {
+    "sikayet": "Sağ tarafta zonklayan baş ağrısı",
+    "baslangic": "Yaklaşık 3 hafta önce",
+    "siklik_sure": "Haftada 3-4 kez, öğleden sonra başlayıp akşama kadar",
+    "artiran": "Uzun süre bilgisayar başında kalmak",
+    "azaltan": "Karanlık odada uzanmak",
+    "eslik_edenler": "Işıktan rahatsızlık, ara sıra mide bulantısı, uyku bozukluğu",
+    "denenen_ilac": "Parasetamol, 2 kez, belirgin fayda yok",
+    "aile_oykusu": "Annede migren",
+    "hastalik_alerji": "",
+    "kendi_sozleri": "Işık rahatsız ediyor, bazen midem bulanıyor."
+  },
+  "mide-yanmasi": {
+    "sikayet": "Mide yanması",
+    "baslangic": "Yaklaşık 2 ay önce",
+    "siklik_sure": "Haftada yaklaşık 5 gün, 1-2 saat",
+    "artiran": "En çok akşam yemeği sonrası, yatınca artış",
+    "azaltan": "Kahveyi azaltma (biraz iyi geldi, geçmedi)",
+    "eslik_edenler": "Ağza acı su gelmesi, kilo kaybı yok, kusma yok",
+    "denenen_ilac": "Eczaneden çiğneme tableti (anlık rahatlama)",
+    "aile_oykusu": "Babada mide rahatsızlığı",
+    "hastalik_alerji": "Penisilin alerjisi",
+    "kendi_sozleri": "En çok akşam yemeğinden sonra oluyor, yatınca daha kötü."
+  },
+  "diz-agrisi": {
+    "sikayet": "Sağ diz ağrısı",
+    "baslangic": "Yaklaşık 5 ay önce, taşınma ve çok eşya kaldırma dönemi",
+    "siklik_sure": "",
+    "artiran": "Merdiven inme (çıkarken daha az)",
+    "azaltan": "Buz koyma",
+    "eslik_edenler": "Sabah tutukluğu (10 dakika yürüyünce açılıyor), uzun oturunca kalkarken zorlanma, şişlik yok, düşme yok",
+    "denenen_ilac": "1 hafta ağrı kesici jel, pek fark etmedi",
+    "aile_oykusu": "",
+    "hastalik_alerji": "Tansiyon, tansiyon ilacı kullanımı",
+    "kendi_sozleri": "Sağ dizim merdiven inerken ağrıyor."
+  },
+  "oksuruk": {
+    "sikayet": "Kuru öksürük",
+    "baslangic": "1 ay önce, nezle sonrası",
+    "siklik_sure": "Bir türlü bitmiyor, bazen uykudan uyandırıyor",
+    "artiran": "Gece yatınca, soğuk havaya çıkınca",
+    "azaltan": "Ilık ballı limon (yaklaşık yarım saat kesiyor)",
+    "eslik_edenler": "Balgam yok, ateş yok",
+    "denenen_ilac": "Öksürük şurubu (1 şişe), işe yaramadı",
+    "aile_oykusu": "",
+    "hastalik_alerji": "Sigara yok, evde kedi var (ondan mı belirsiz)",
+    "kendi_sozleri": "Bir aydır öksürüyorum, bir türlü bitmedi."
+  }
+}
