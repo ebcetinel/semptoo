@@ -1,0 +1,11 @@
+{% extends 'kart/taban.html' %}
+
+{% block baslik %}Örnek hikâyeler | Semptoo{% endblock %}
+
+{% block icerik %}
+<main class="sade">
+  <h1>Örnek hikâyeler hazırlanıyor.</h1>
+  <p>Çok yakında burada uydurma bir hikâye seçip özet kartını görebileceksiniz.</p>
+  <a class="dugme" href="{% url 'kart:ana_sayfa' %}">Ana sayfaya dön</a>
+</main>
+{% endblock %}

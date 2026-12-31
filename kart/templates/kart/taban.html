@@ -1,0 +1,21 @@
+{% load static %}<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block baslik %}Semptoo{% endblock %}</title>
+  <meta name="description" content="Yaşadıklarınızı doktorunuza gösterebileceğiniz tek bir özet karta dönüştüren Semptoo'nun demosu.">
+  <link rel="icon" href="{% static 'kart/logo/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'kart/css/site.css' %}">
+  {% block betik %}{% endblock %}
+</head>
+<body>
+<div class="sayfa">
+  <header class="ust">
+    <a class="logo" href="{% url 'kart:ana_sayfa' %}" aria-label="Semptoo ana sayfa"><span>sempt<svg aria-hidden="true" viewBox="0 0 126 72"><g class="logo-halka"><circle cx="30" cy="29" r="22"/><circle cx="95" cy="29" r="22"/></g><path class="logo-kuyruk" d="M23.1 54.6L6.8 62.2 8.3 44.2Z"/></svg></span></a>
+    {% block ust_sag %}{% endblock %}
+  </header>
+  {% block icerik %}{% endblock %}
+</div>
+</body>
+</html>
