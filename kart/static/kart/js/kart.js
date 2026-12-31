@@ -1,8 +1,8 @@
-// Kart sayfasının üç ekranı: bekle, kart, doktor.
+// Kart sayfasının dört ekranı: sohbet, bekle, kart, doktor.
 // Düzeltmeler yalnızca bu sayfada, bellekte durur. Hiçbir yere gönderilmez, saklanmaz.
 const kok = document.documentElement;
 const sakin = matchMedia('(prefers-reduced-motion: reduce)').matches;
-kok.dataset.ekran = 'bekle';
+kok.dataset.ekran = 'sohbet';
 
 document.addEventListener('DOMContentLoaded', () => {
   const sec = (secici) => document.querySelector(secici);
@@ -23,12 +23,21 @@ document.addEventListener('DOMContentLoaded', () => {
     not.textContent = acik ? 'Düzeltmeleriniz yalnızca bu sayfada kalır, hiçbir yere gönderilmez.' : '';
   }
 
-  hepsi('[data-alan]').forEach((kutu) => {
-    kutu.addEventListener('input', () => {
-      const deger = kutu.value.trim() || 'Belirtilmedi';
-      hepsi(`[data-goster="${kutu.dataset.alan}"]`).forEach((yer) => { yer.textContent = deger; });
-    });
-  });
+  function yansit(kutu) {
+    const deger = kutu.value.trim() || 'Belirtilmedi';
+    hepsi(`[data-goster="${kutu.dataset.alan}"]`).forEach((yer) => { yer.textContent = deger; });
+  }
+  hepsi('[data-alan]').forEach((kutu) => kutu.addEventListener('input', () => yansit(kutu)));
+
+  // Sohbetteki yanıtı satırın sonuna ekler, satır boşsa büyük harfle başlatır.
+  function karta(alan, metin) {
+    const kutu = sec(`[data-alan="${alan}"]`);
+    kutu.value = kutu.value.trim()
+      ? `${kutu.value.trim()}, ${metin}`
+      : metin[0].toLocaleUpperCase('tr') + metin.slice(1);
+    yansit(kutu);
+    sec(`[data-satir="${alan}"]`).classList.add('yanitli');
+  }
 
   duzenle.addEventListener('click', () => duzenlemeyiAyarla(!kok.classList.contains('duzende')));
   sec('[data-pdf]').addEventListener('click', () => window.print());
@@ -47,5 +56,12 @@ document.addEventListener('DOMContentLoaded', () => {
   // Sayfa doktor ekranındayken yenilenirse karttan başlanır.
   if (history.state) history.replaceState(null, '');
   sec('[data-dugmeler]').hidden = false;
-  setTimeout(() => goster('kart'), sakin ? 0 : 1800);
+  sohbetiBaslat({
+    sakin,
+    karta,
+    bitince: () => {
+      goster('bekle', false);
+      setTimeout(() => goster('kart'), sakin ? 0 : 1800);
+    },
+  });
 });

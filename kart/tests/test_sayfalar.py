@@ -3,6 +3,8 @@ from django.urls import reverse
 
 from kart.hikayeler import HIKAYELER
 from kart.kartlar import ALANLAR, KARTLAR
+from kart.ozet import EN_UZUN
+from kart.sorular import SORULAR
 
 
 class SayfaTests(SimpleTestCase):
@@ -50,6 +52,20 @@ class SayfaTests(SimpleTestCase):
             kart = KARTLAR[hikaye['slug']]
             self.assertEqual(set(kart), beklenen)
             self.assertIn(kart['kendi_sozleri'], hikaye['metin'])
+
+    def test_sorular(self):
+        self.assertEqual(set(SORULAR), set(KARTLAR))
+        for slug, sorular in SORULAR.items():
+            yanit = self.client.get(reverse('kart:kart', args=[slug]))
+            alanlar = [soru['alan'] for soru in sorular]
+            self.assertEqual(len(alanlar), len(set(alanlar)))
+            for soru in sorular:
+                self.assertIn(soru['soru'], [s['soru'] for s in yanit.context['sorular']])
+                for _, metin in soru['yanitlar']:
+                    with self.subTest(slug=slug, metin=metin):
+                        # Yanıt eklenince satır düzeltme kutusuna ve PDF'e sığmalı.
+                        satir = f"{KARTLAR[slug][soru['alan']]}, {metin}"
+                        self.assertLessEqual(len(satir), EN_UZUN)
 
     def test_alinti_metinde_gecer(self):
         for hikaye in HIKAYELER:

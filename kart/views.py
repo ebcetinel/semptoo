@@ -3,6 +3,7 @@ from django.shortcuts import render
 
 from .hikayeler import HIKAYE_BY_SLUG, HIKAYELER
 from .kartlar import ALANLAR, KARTLAR
+from .sorular import SORULAR
 
 
 def _hikaye_bul(slug):
@@ -30,6 +31,10 @@ def kart(request, slug):
     satirlar = [
         {'alan': alan, 'etiket': etiket, 'deger': kart[alan]} for alan, etiket in ALANLAR
     ]
+    etiketler = dict(ALANLAR)
+    sorular = [{**soru, 'etiket': etiketler[soru['alan']]} for soru in SORULAR[slug]]
     return render(
-        request, 'kart/kart.html', {'hikaye': hikaye, 'kart': kart, 'satirlar': satirlar}
+        request,
+        'kart/kart.html',
+        {'hikaye': hikaye, 'kart': kart, 'satirlar': satirlar, 'sorular': sorular},
     )
